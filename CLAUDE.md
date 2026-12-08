@@ -19,7 +19,7 @@
 
 - **作業を始めるとき（最初に必ず）**: `git pull` で最新を取得してから着手する。
 - **作業を終えたとき（その場で必ず）**: `git add .` → `git commit -m "..."` → `git push` する。
-- **鉄則: 始める前に pull、終わったら push。** 別マシンに移る前に必ず push すること。push し忘れたまま別マシンで作業を始めると競合の原因になる（specification.md / userguide.html で実際に発生した）。
+- **鉄則: 始める前に pull、終わったら push。** 別マシンに移る前に必ず push すること。push し忘れたまま別マシンで作業を始めると競合の原因になる。
 
 ### git 同期されないローカル設定（各マシン手動設置）
 - `.gitignore` は1行目で自分自身を ignore しているため git 管理外。内容: `.gitignore` / `.claude/` / `etc/` / `INSTRUCTIONS-*.md`。変更しても他マシンには伝播しないので、変更したら「このマシンのみ反映・他マシンは手動」とユーザーに明示する。
@@ -44,7 +44,7 @@
 ## 仕様書HTML（specification.html）の再生成
 - 正本はリポジトリ直下の `specification.md`。仕様を変えたら md を直し、`pwsh -NoProfile -File tools/build-spec.ps1` で `specification.html` を再生成する。
 - **pandoc は 3.10 を使うこと**（他版だと先頭の既定CSSブロックに差分ノイズが出る）。
-- `spec-style.html` の body には pandoc 既定CSS `max-width:36em` を打ち消す `max-width:none` が入っている。**消さないこと**（消すと本文幅が狭くなる。過去に再発あり）。
+- `spec-style.html` の body には pandoc 既定CSS `max-width:36em` を打ち消す `max-width:none` が入っている。**消さないこと**（消すと本文幅が狭くなる）。
 - `userguide.html` は手作業維持で build-spec の対象外（上書き禁止）。
 
 ## 設計原則（非交渉）
@@ -53,7 +53,7 @@
 - データ管理ページ（`data.html`）は「機体管理 / 飛行ログ / 設定（インポート・エクスポート）」の3タブ構成を維持する。
 - 国土交通省の様式1・様式2の項目と整合させる。
 - 見た目・UI は `DESIGN-GUIDELINES.md` に従う。
-- `site-header`（濃色バー）は全ページで意図的に空。ロゴ・タイトル・ホーム導線で埋める提案をしない（理由: 屋外でスマートフォンを片手操作する前提のため、縦スペースをヘッダーで圧迫しない。ユーザー却下済みの提案）。
+- `site-header`（濃色バー）は全ページで意図的に空。ロゴ・タイトル・ホーム導線で埋める提案をしない（理由: 屋外でスマートフォンを片手操作する前提のため、縦スペースをヘッダーで圧迫しない）。
 
 ### 最終更新日の管理ルール
 - `userguide.html` と `specification.md` の内容を変更したら、必ずページ最下部の「Last updated: YYYY-MM-DD」を変更日に更新する。
@@ -61,7 +61,7 @@
 
 ## PWA / Service Worker（事故りやすい・要注意）
 - `sw.js` は stale-while-revalidate でキャッシュする。キャッシュ対象は `ASSETS` 配列。
-- キャッシュ対象ファイルを追加・削除・リネームしたら、必ず `ASSETS` を更新し、かつ `CACHE_NAME` のバージョン番号を上げる（現在値は `sw.js` を正とする。ここに数値は書かない＝ドリフト防止）。
+- キャッシュ対象ファイルを追加・削除・リネームしたら、必ず `ASSETS` を更新し、かつ `CACHE_NAME` のバージョン番号を上げる（現在値は `sw.js` を正とする。ここに数値は書かない）。
 - バージョンを上げ忘れると、利用者の端末に古い画面が残り続ける。
 
 ## コーディング方針
